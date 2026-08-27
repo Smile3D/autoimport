@@ -1,156 +1,158 @@
 # WordPress Docker Starter Kit
 
-Стартер-кит для быстрого старта новых WP-проектов. Одна команда — и готово
-рабочее окружение с настроенным WordPress, нужными плагинами и чистой темой.
+A starter kit for quickly spinning up new WP projects. One command gives you
+a working environment with a configured WordPress, the plugins you need, and a
+clean theme.
 
-## Структура
+## Structure
 
 ```
 wp-docker-starter/
 ├── docker-compose.yml       # WordPress + MariaDB + phpMyAdmin + WP-CLI
-├── .env.example              # шаблон переменных окружения (порты, БД, тема)
-├── .env.deploy.example       # шаблон данных хостинга для деплоя
-├── init.sh                   # старт нового проекта одной командой
-├── deploy.sh                 # выгрузка на хостинг с WP-CLI
+├── .env.example             # environment variables template (ports, DB, theme)
+├── .env.deploy.example      # hosting credentials template for deployment
+├── init.sh                  # start a new project with a single command
+├── deploy.sh                # push to hosting via WP-CLI
+├── setup.sh                 # install plugin composer dependencies
 ├── scripts/
-│   └── provision.sh          # плагины, чистка, настройки WP через WP-CLI
-└── wp-content/
-    └── themes/
-        └── _starter-theme/   # шаблон темы, копируется под новым именем
+│   ├── provision.sh         # plugins, cleanup, WP settings via WP-CLI
+│   └── sync-acf-json.php    # import ACF Local JSON groups into the database
+└── theme-template/          # theme template, copied under a new name
 ```
 
-## Быстрый старт нового проекта
+## Quick start for a new project
 
 ```bash
-git clone <этот репозиторий> my-new-project
+git clone <this repository> my-new-project
 cd my-new-project
 ./init.sh my-theme-name
 ```
 
-Скрипт сам:
-1. создаст `.env` из `.env.example`
-2. скопирует `_starter-theme` в `wp-content/themes/my-theme-name`
-3. поднимет Docker (`WordPress`, `MariaDB`, `phpMyAdmin`, `WP-CLI`)
-4. установит WordPress
-5. поставит плагины и применит настройки (`scripts/provision.sh`)
+The script does everything itself:
+1. creates `.env` from `.env.example`
+2. copies `theme-template` to `wp-content/themes/my-theme-name`
+3. installs plugin composer dependencies (`./setup.sh`)
+4. starts Docker (`WordPress`, `MariaDB`, `phpMyAdmin`, `WP-CLI`)
+5. installs WordPress
+6. installs plugins and applies settings (`scripts/provision.sh`)
 
-После этого:
+After that:
 
-- Сайт: `http://localhost:8080`
-- Админка: `http://localhost:8080/wp-admin`
+- Site: `http://localhost:8080`
+- Admin: `http://localhost:8080/wp-admin`
 - phpMyAdmin: `http://localhost:8081`
 
-Порты и логин/пароль админа берутся из `.env` — поменяй их там при
-необходимости (например, если несколько проектов крутятся локально
-одновременно).
+Ports and the admin login/password come from `.env` — change them there if
+needed (for example, when several projects run locally at the same time).
 
-## Первичная настройка после клонирования
+## Initial setup after cloning
 
-Часть плагинов в `wp-content/plugins/` (Query Monitor, Safe SVG) не хранит
-свои composer-зависимости в git — папки `vendor/` игнорируются намеренно,
-как и любые сборочные артефакты. Без них плагины падают с ошибкой при
-активации.
+Some plugins in `wp-content/plugins/` (Query Monitor, Safe SVG) do not keep
+their composer dependencies in git — the `vendor/` folders are ignored on
+purpose, like any build artifacts. Without them the plugins fail on
+activation.
 
-`./init.sh` уже вызывает `./setup.sh` сам на шаге 2.5, до поднятия Docker —
-руками запускать его не нужно. Если нужно повторить установку зависимостей
-отдельно (например, после `git pull`, если версии плагинов обновились):
+`./init.sh` already calls `./setup.sh` itself at step 2.5, before starting
+Docker — you don't need to run it by hand. If you need to reinstall the
+dependencies separately (for example, after `git pull` when plugin versions
+have changed):
 
 ```bash
 ./setup.sh
 ```
 
-Скрипт:
-- ставит зависимости Query Monitor через `composer install --no-dev`;
-- для Safe SVG (в этой копии у плагина отсутствует сам `composer.json` —
-  это дев-чекаут без сборки) перекачивает актуальный релиз с wp.org, в
-  котором `vendor/` уже собран.
+The script:
+- installs Query Monitor dependencies via `composer install --no-dev`;
+- for Safe SVG (this copy of the plugin is missing its `composer.json` — it's
+  a dev checkout without a build) re-downloads the current release from
+  wp.org, which already ships a built `vendor/`.
 
-Требует `composer`, `curl` и `unzip` в системе.
+Requires `composer`, `curl` and `unzip` on the system.
 
-## Работа с ACF-полями
+## Working with ACF fields
 
-Поля ACF (Advanced Custom Fields) описаны через **Local JSON** — файлы в
-`wp-content/themes/<тема>/acf-json/`. Эта папка версионируется в git, поэтому
-структура полей — часть кодовой базы, а не только состояния базы данных.
+ACF (Advanced Custom Fields) fields are defined via **Local JSON** — files in
+`wp-content/themes/<theme>/acf-json/`. This folder is versioned in git, so the
+field structure is part of the codebase, not just database state.
 
-Хуки `acf/settings/save_json` и `acf/settings/load_json` (в `functions.php`
-темы) явно указывают на одну и ту же папку `acf-json/` активной темы — и для
-сохранения, и для загрузки.
+The `acf/settings/save_json` and `acf/settings/load_json` hooks (in the
+theme's `functions.php`) point explicitly at the same `acf-json/` folder of
+the active theme — for both saving and loading.
 
-**Править поля можно двумя способами, оба синхронизируются автоматически:**
-- через UI (**Custom Fields → Field Groups**) — при сохранении группа
-  автоматически экспортируется обратно в соответствующий JSON-файл;
-- напрямую в JSON-файлах (руками или через Claude Code) — ACF подхватывает
-  изменения при следующей загрузке страницы админки.
+**Fields can be edited in two ways, both sync automatically:**
+- through the UI (**Custom Fields → Field Groups**) — on save, the group is
+  automatically exported back into the matching JSON file;
+- directly in the JSON files (by hand or via Claude Code) — ACF picks up the
+  changes on the next admin page load.
 
-**После `git pull`, если поля менял кто-то другой:** зайди в
-**Custom Fields → Field Groups** — у групп, где JSON разошёлся с базой,
-появится плашка "Review changes (N)". Нажми **Sync** на такой группе (или
-отметь несколько галочками и примени массовое действие "Sync"), чтобы
-подтянуть изменения из JSON в базу.
+**After `git pull`, if someone else changed the fields:** open
+**Custom Fields → Field Groups** — groups whose JSON has diverged from the
+database will show a "Review changes (N)" badge. Click **Sync** on such a
+group (or check several and apply the "Sync" bulk action) to pull the changes
+from JSON into the database.
 
-Если у свежего клона репозитория группы полей показывают "0 полей" в
-списке — это ожидаемо: группы, которые ещё ни разу не были синхронизированы
-в БД, существуют только как JSON и не имеют файлов полей до первого Sync.
-Чтобы не делать это руками, `scripts/provision.sh` при поднятии проекта сам
-прогоняет `scripts/sync-acf-json.php` через WP-CLI (`wp acf sync` в текущей
-версии ACF/ACF Pro не существует как отдельная команда — используем
-`acf_import_field_group()` напрямую). Если нужно повторить синхронизацию
-вручную:
+If a fresh clone of the repository shows "0 fields" for the field groups in
+the list — that's expected: groups that have never been synced into the DB
+exist only as JSON and have no field records until the first Sync. To avoid
+doing this by hand, `scripts/provision.sh` runs `scripts/sync-acf-json.php`
+via WP-CLI when the project starts (`wp acf sync` does not exist as a
+separate command in the current ACF/ACF Pro version — we use
+`acf_import_field_group()` directly). If you need to re-run the sync manually:
 
 ```bash
 docker compose exec wpcli wp eval-file /scripts/sync-acf-json.php --path=/var/www/html
 ```
 
-Скрипт идемпотентный — безопасно запускать сколько угодно раз, дублей не
-создаёт.
+The script is idempotent — safe to run as many times as you like, it creates
+no duplicates.
 
-## Что уже настроено из коробки
+## What's already configured out of the box
 
-**Плагины:** Advanced Custom Fields, Safe SVG, WP Mail SMTP, Redirection,
-Yoast SEO, Query Monitor (только dev).
+**Plugins:** Advanced Custom Fields, Safe SVG, WP Mail SMTP, Redirection,
+Yoast SEO, Query Monitor (dev only).
 
-Yoast SEO (`wordpress-seo`) ставится и активируется автоматически из
-`scripts/provision.sh` через `wp plugin install --activate` — так же, как
-Safe SVG/WP Mail SMTP/Redirection. Сам плагин в git не хранится
-(`wp-content/plugins/wordpress-seo/` в `.gitignore`), поэтому переживает
-клонирование и пересборку контейнера только благодаря этой команде — если
-её убрать из `provision.sh`, плагин на новой копии проекта не появится.
+Yoast SEO (`wordpress-seo`) is installed and activated automatically from
+`scripts/provision.sh` via `wp plugin install --activate` — the same way as
+Safe SVG / WP Mail SMTP / Redirection. The plugin itself is not stored in git
+(`wp-content/plugins/wordpress-seo/` is in `.gitignore`), so it survives
+cloning and container rebuilds only thanks to this command — if you remove it
+from `provision.sh`, the plugin will not appear on a new copy of the project.
 
-**Настройки:** ЧПУ (`/%postname%/`), часовой пояс, форматы даты, отключены
-комментарии по умолчанию, запрет индексации поисковиками, уникальные SALT-
-ключи, `DISALLOW_FILE_EDIT`, удалены дефолтные посты/темы/плагины WP.
+**Settings:** pretty permalinks (`/%postname%/`), timezone, date formats,
+comments disabled by default, search-engine indexing blocked, unique SALT
+keys, `DISALLOW_FILE_EDIT`, default WP posts/themes/plugins removed.
 
-Список плагинов и настроек редактируется в `scripts/provision.sh` — это
-единственное место, где нужно что-то менять, если стартер нужно доработать.
+The list of plugins and settings is edited in `scripts/provision.sh` — that's
+the only place you need to change anything if the starter needs adjusting.
 
-## Деплой на хостинг
+## Deployment to hosting
 
-Требования: SSH-доступ и WP-CLI на хостинге.
+Requirements: SSH access and WP-CLI on the host.
 
 ```bash
 cp .env.deploy.example .env.deploy
-# заполни REMOTE_USER / REMOTE_HOST / REMOTE_PATH / REMOTE_URL
+# fill in REMOTE_USER / REMOTE_HOST / REMOTE_PATH / REMOTE_URL
 ./deploy.sh
 ```
 
-Скрипт экспортирует БД из контейнера, синхронизирует файлы темы через
-`rsync`, заливает дамп и на сервере делает `wp db import` +
-`wp search-replace` (замена локального URL на боевой) + активацию темы.
+The script exports the DB from the container, syncs the theme files via
+`rsync`, uploads the dump, and on the server runs `wp db import` +
+`wp search-replace` (replacing the local URL with the production one) + theme
+activation.
 
-**Важно:**
-- `wp-config.php` на хостинге не трогается деплоем — он остаётся со своими
-  данными подключения к БД.
-- Первый деплой на новый хостинг требует ручного шага: создать БД и
-  настроить `wp-config.php` (или через панель хостинга).
-- `.env.deploy` не должен попадать в git (уже в `.gitignore`).
+**Important:**
+- `wp-config.php` on the host is not touched by the deploy — it keeps its own
+  DB connection details.
+- The first deploy to a new host requires a manual step: create the DB and
+  configure `wp-config.php` (or via the hosting panel).
+- `.env.deploy` must not end up in git (already in `.gitignore`).
 
-## Полезные команды
+## Useful commands
 
 ```bash
-docker compose up -d              # поднять стек
-docker compose down                # остановить (данные БД сохраняются)
-docker compose down -v             # остановить и стереть БД (чистый старт)
-docker compose exec wpcli wp ...   # любая WP-CLI команда внутри контейнера
-docker compose logs -f wordpress   # логи WordPress
+docker compose up -d               # start the stack
+docker compose down                # stop (DB data is kept)
+docker compose down -v             # stop and wipe the DB (clean start)
+docker compose exec wpcli wp ...   # any WP-CLI command inside the container
+docker compose logs -f wordpress   # WordPress logs
 ```
