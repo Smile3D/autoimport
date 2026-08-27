@@ -1,0 +1,48 @@
+$breakpoints: (
+	'xs-phone': 320px,
+	'phone': 480px,
+	'tablet': 768px,
+	'desktop': 1024px,
+	'widescreen': 1200px
+);
+
+//keywords
+$media-expressions: (
+	'screen': 'screen',
+	'print': 'print',
+	'handheld': 'handheld',
+	'landscape': '(orientation: landscape)',
+	'portrait': '(orientation: portrait)',
+	'retina2x': '(-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi)',
+	'retina3x': '(-webkit-min-device-pixel-ratio: 2.5), (min-resolution: 240dpi)'
+);
+
+//ligatured operators ≥ ≤
+
+@use 'vendors/include-media';
+@use 'vendors/normalize';
+
+@use 'base/functions';
+@use 'base/variables';
+@use 'base/mixins';
+@use 'base/helpers';
+@use 'base/reset';
+@use 'base/typography';
+@use 'base/forms';
+@use 'base/buttons';
+@use 'base/section';
+
+@use 'layouts/common';
+@use 'layouts/header';
+@use 'layouts/hero';
+@use 'layouts/marquee';
+@use 'layouts/pain';
+@use 'layouts/process';
+@use 'layouts/advantages';
+@use 'layouts/sourcing';
+@use 'layouts/urgency';
+@use 'layouts/guarantees';
+@use 'layouts/testimonials';
+@use 'layouts/faq';
+@use 'layouts/final-cta';
+@use 'layouts/footer';

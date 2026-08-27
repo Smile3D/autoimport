@@ -1,11 +1,125 @@
+# ─────────────────────────────────────────────────────────────
+#  Окружение и секреты
+# ─────────────────────────────────────────────────────────────
 .env
-.env.deploy
-dump.sql
-wp-content/uploads/
-node_modules/
-.DS_Store
+.env.*
+!.env.example
+!.env.*.example
+
+# ─────────────────────────────────────────────────────────────
+#  Ядро WordPress (в репозитории не хранится — ставится Docker'ом)
+# ─────────────────────────────────────────────────────────────
+/wp-admin/
+/wp-includes/
+/wp-activate.php
+/wp-blog-header.php
+/wp-comments-post.php
+/wp-cron.php
+/wp-links-opml.php
+/wp-load.php
+/wp-login.php
+/wp-mail.php
+/wp-settings.php
+/wp-signup.php
+/wp-trackback.php
+/xmlrpc.php
+/index.php
+/license.txt
+/readme.html
+/.htaccess
+
+# wp-config (генерируется под окружение)
 wp-config.php
+wp-config-docker.php
+wp-config-production.php
+wp-config-sample.php
+
+# ─────────────────────────────────────────────────────────────
+#  Пользовательский контент, кэш, служебные файлы WordPress
+# ─────────────────────────────────────────────────────────────
+wp-content/uploads/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+wp-content/backup-db/
+wp-content/blogs.dir/
+wp-content/advanced-cache.php
+wp-content/object-cache.php
+wp-content/debug.log
+
+# ─────────────────────────────────────────────────────────────
+#  Логи
+# ─────────────────────────────────────────────────────────────
 *.log
+
+# ─────────────────────────────────────────────────────────────
+#  Дампы БД и бэкапы
+# ─────────────────────────────────────────────────────────────
+*.sql
+*.sql.gz
+*.sql.zip
+*.sql.bz2
+
+# ─────────────────────────────────────────────────────────────
+#  Собранный бандл деплоя (полная копия WP + дамп БД)
+# ─────────────────────────────────────────────────────────────
+/deploy-package/
+
+# ─────────────────────────────────────────────────────────────
+#  Зависимости
+# ─────────────────────────────────────────────────────────────
+node_modules/
 vendor/
+composer.lock
+
+# ─────────────────────────────────────────────────────────────
+#  Лицензионные плагины (заливаются вручную в licensed-plugins/)
+# ─────────────────────────────────────────────────────────────
 licensed-plugins/*.zip
 !licensed-plugins/.gitkeep
+
+# ─────────────────────────────────────────────────────────────
+#  Плагины, устанавливаемые провижинингом из wp.org
+# ─────────────────────────────────────────────────────────────
+wp-content/plugins/akismet/
+wp-content/plugins/hello.php
+wp-content/plugins/wordpress-seo/
+
+# ─────────────────────────────────────────────────────────────
+#  Тема: зависимости и временные файлы сборки
+#  (src/ и скомпилированные assets/ хранятся в git намеренно —
+#   деплой не собирает тему на хостинге)
+# ─────────────────────────────────────────────────────────────
+wp-content/themes/*/node_modules/
+theme-template/node_modules/
+.sass-cache/
+*.css.map.tmp
+
+# ─────────────────────────────────────────────────────────────
+#  IDE / редакторы
+# ─────────────────────────────────────────────────────────────
+.idea/deployment.xml
+.idea/webServers.xml
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/shelf/
+.idea/httpRequests/
+.idea/dataSources/
+.idea/dataSources.local.xml
+.idea/sonarlint/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ─────────────────────────────────────────────────────────────
+#  Служебные файлы ОС
+# ─────────────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini

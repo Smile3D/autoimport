@@ -1,0 +1,46 @@
+# Файли/папки, які НЕ потрібно вивантажувати на shared-хостинг.
+# deploy-package/ вже зібраний БЕЗ них — цей файл лишається в проєкті
+# як довідка (і як --exclude-from для rsync/zip, якщо збиратимеш вручну).
+
+# Інструменти розробки — не існують поза Docker-оточенням проєкту
+docker-compose.yml
+Dockerfile
+.env
+.env.example
+.env.deploy
+
+# Вихідники теми (компілюються в assets/ через gulp build)
+theme-template/node_modules/
+theme-template/src/
+theme-template/gulpfile.js
+theme-template/package.json
+theme-template/package-lock.json
+wp-content/themes/*/node_modules/
+wp-content/themes/*/src/
+wp-content/themes/*/gulpfile.js
+wp-content/themes/*/package.json
+wp-content/themes/*/package-lock.json
+
+# Dev-версії скомпільованих файлів теми (продакшн використовує лише .min)
+wp-content/themes/*/assets/css/style.css
+wp-content/themes/*/assets/css/style.css.map
+wp-content/themes/*/assets/js/main.js
+wp-content/themes/*/assets/js/modules/
+
+# Dev-інструмент — не для продакшну
+wp-content/plugins/query-monitor/
+wp-content/db.php          # символічне посилання на db.php Query Monitor — БЕЗ query-monitor стає "битим" і валить сайт, якщо лишити
+
+# Технічне сміття
+wp-content/debug.log
+wp-content/upgrade/
+wp-content/upgrade-temp-backup/
+
+# Docker-специфічні wp-config — на хостингу використовується
+# wp-config-production.php (перейменований на wp-config.php)
+wp-config.php
+wp-config-docker.php
+
+# Git-службові файли (git на хостингу не використовуємо)
+.git/
+.gitignore

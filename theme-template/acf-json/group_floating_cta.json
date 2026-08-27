@@ -1,0 +1,64 @@
+{
+    "key": "group_66c1a2f3e000c",
+    "title": "Плаваюча кнопка (Написати менеджеру)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0c1",
+            "label": "Текст кнопки",
+            "name": "floating_cta_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текст плаваючої кнопки в правому нижньому куті сторінки.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Написати менеджеру",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0c2",
+            "label": "Посилання кнопки",
+            "name": "floating_cta_url",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Куди веде кнопка. Зараз — якір на секцію Final CTA цієї сторінки (#final), можна замінити на пряме посилання в Telegram. Текстове поле (не URL) — щоб коротке посилання-якір на кшталт \"#final\" не блокувалось валідацією формату повної URL-адреси.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "#final",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 11,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для глобальної плаваючої кнопки \"Написати менеджеру\" (footer.php, виводиться на кожній сторінці; редагується через головну сторінку, для інших сторінок діє фолбек-значення).",
+    "show_in_rest": 0
+}

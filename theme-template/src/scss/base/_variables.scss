@@ -12,14 +12,14 @@
 	// Typography
 	--font-family-sans-serif: 'Arial', 'Helvetica Neue', 'Helvetica', sans-serif;
 	--font-family-serif: 'Times New Roman', 'Times', 'Baskerville', 'Georgia', serif;
-	--font-family-base: var(--font-family-sans-serif);
+	--font-family-base: var(--font-body);
 	--font-size-base: 16px;
 	--line-height-base: 1.2;
 	--vertical-rhythm: 1.2em;
 
 	// Body
-	--color-text: var(--color-black);
-	--color-background: var(--color-white);
+	--color-text: var(--chrome-300);
+	--color-background: var(--void);
 	--min-width: 320px;
 
 	// Links
@@ -49,6 +49,23 @@
 
 	// Animation
 	--animation-speed: 0.3s;
+
+	// ─── Бренд-палитра и типографика лендинга (AUTO IMPORT 1654) ──────────
+	--void: #0a0a0c;
+	--panel: #151519;
+	--panel-2: #1e1e24;
+	--panel-3: #28282f;
+	--hairline: rgba(255, 255, 255, 0.08);
+	--red: #e31e2b;
+	--red-hot: #ff3b4a;
+	--red-dim: rgba(227, 30, 43, 0.14);
+	--chrome-100: #f3f4f6;
+	--chrome-300: #c7cad1;
+	--chrome-600: #83868f;
+	--chrome-700: #5c5f66;
+	--font-display: 'Oswald', sans-serif;
+	--font-body: 'Manrope', sans-serif;
+	--font-mono: 'JetBrains Mono', monospace;
 }
 
 // ─── SCSS Variables (только для миксинов и функций) ──────────────────────────

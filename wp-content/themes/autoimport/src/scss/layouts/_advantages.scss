@@ -1,0 +1,57 @@
+// Соответствует index.php: секция преимуществ ("чому саме ми").
+
+.adv-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 1px;
+	background: var(--hairline);
+	border: 1px solid var(--hairline);
+
+	@media (max-width: 860px) {
+		grid-template-columns: 1fr 1fr;
+	}
+	@media (max-width: 560px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.adv-card {
+	background: var(--panel);
+	padding: 36px 30px;
+	transition: background .3s;
+
+	&:hover {
+		background: var(--panel-2);
+	}
+
+	h3 {
+		font-family: var(--font-body);
+		text-transform: none;
+		font-size: 17px;
+		font-weight: 700;
+		color: var(--chrome-100);
+		margin-bottom: 9px;
+		letter-spacing: 0;
+	}
+
+	p {
+		font-size: 14.5px;
+	}
+}
+
+.adv-icon {
+	width: 42px;
+	height: 42px;
+	border-radius: 8px;
+	background: var(--red-dim);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin-bottom: 22px;
+
+	svg {
+		width: 20px;
+		height: 20px;
+		stroke: var(--red-hot);
+	}
+}

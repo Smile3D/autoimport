@@ -5,7 +5,7 @@ THEME_NAME="${1:-my-theme}"
 WP="wp --path=/var/www/html"
 
 echo "  → Плагины из wp.org..."
-$WP plugin install safe-svg wp-mail-smtp redirection --activate
+$WP plugin install safe-svg wp-mail-smtp redirection wordpress-seo --activate
 
 # Query Monitor только на dev-окружении
 $WP plugin install query-monitor --activate
@@ -34,10 +34,25 @@ echo "  → Удаление дефолтного мусора..."
 $WP post delete 1 --force || true   # Hello World
 $WP post delete 2 --force || true   # Sample Page
 $WP comment delete 1 --force || true
-$WP plugin delete akismet hello --force || true
+$WP plugin delete akismet hello || true
 
 echo "  → Активация темы: $THEME_NAME"
 $WP theme activate "$THEME_NAME"
+
+echo "  → Права на запись для ACF Local JSON (acf-json/)..."
+ACF_JSON_DIR="/var/www/html/wp-content/themes/$THEME_NAME/acf-json"
+if [ -d "$ACF_JSON_DIR" ]; then
+  chmod -R u+rwX,g+rwX "$ACF_JSON_DIR" || echo "    ⚠ Не вдалося виставити права на $ACF_JSON_DIR — автозбереження ACF Local JSON з UI може не спрацювати."
+else
+  echo "    (папки $ACF_JSON_DIR не існує, пропускаємо)"
+fi
+
+echo "  → Синхронізація ACF Local JSON (acf-json/) у базу даних..."
+if [ -f /scripts/sync-acf-json.php ]; then
+  $WP eval-file /scripts/sync-acf-json.php || echo "    ⚠ Синхронізація ACF не вдалась — зроби Sync вручну в Custom Fields → Field Groups."
+else
+  echo "    (scripts/sync-acf-json.php не знайдено, пропускаємо)"
+fi
 
 echo "  → Постоянные ссылки..."
 $WP rewrite structure '/%postname%/'

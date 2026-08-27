@@ -1,0 +1,223 @@
+{
+    "key": "group_66c1a2f3e0006",
+    "title": "Секція Sourcing (США/Корея)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0061",
+            "label": "Eyebrow (мітка над заголовком)",
+            "name": "sourcing_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Звідки авто",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0062",
+            "label": "Заголовок",
+            "name": "sourcing_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Заголовок секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "США чи Корея — залежить від того, що вам треба",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0063",
+            "label": "Панелі порівняння",
+            "name": "sourcing_panels",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Панелі порівняння джерел авто (зараз 2 — США і Корея, але можна додати ще, напр. Європу).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0065",
+            "button_label": "Додати панель",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0064",
+                    "label": "Прапор + підпис",
+                    "name": "panel_flag_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Емодзі прапора та короткий підпис разом, напр. \"🇺🇸 США · Copart / IAAI\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0063"
+                },
+                {
+                    "key": "field_66c1a2f3e0065",
+                    "label": "Заголовок панелі",
+                    "name": "panel_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0063"
+                },
+                {
+                    "key": "field_66c1a2f3e0066",
+                    "label": "Стиль панелі",
+                    "name": "panel_style",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Візуальний акцент панелі з дизайну: колір фону та (для \"США\") градієнтний заголовок.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "usa": "Червоний акцент (як \"США\") + градієнтний заголовок",
+                        "korea": "Синій акцент (як \"Корея\")",
+                        "none": "Без акценту"
+                    },
+                    "default_value": "none",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0063"
+                },
+                {
+                    "key": "field_66c1a2f3e0067",
+                    "label": "Опис панелі",
+                    "name": "panel_description",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_66c1a2f3e0063"
+                },
+                {
+                    "key": "field_66c1a2f3e0068",
+                    "label": "Пункти списку переваг",
+                    "name": "panel_features",
+                    "aria-label": "",
+                    "type": "repeater",
+                    "instructions": "Короткі пункти з галочкою під описом панелі.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "layout": "table",
+                    "min": 0,
+                    "max": 0,
+                    "collapsed": "",
+                    "button_label": "Додати пункт",
+                    "rows_per_page": 20,
+                    "parent_repeater": "field_66c1a2f3e0063",
+                    "sub_fields": [
+                        {
+                            "key": "field_66c1a2f3e0069",
+                            "label": "Текст пункту",
+                            "name": "feature_text",
+                            "aria-label": "",
+                            "type": "text",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "default_value": "",
+                            "maxlength": "",
+                            "placeholder": "",
+                            "prepend": "",
+                            "append": "",
+                            "parent_repeater": "field_66c1a2f3e0068"
+                        }
+                    ]
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 5,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для секції Sourcing (порівняння США/Корея) на головній сторінці.",
+    "show_in_rest": 0
+}

@@ -1,0 +1,160 @@
+{
+    "key": "group_66c1a2f3e0005",
+    "title": "Секція переваг (Advantages)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0051",
+            "label": "Eyebrow (мітка над заголовком)",
+            "name": "adv_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Чому саме ми",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0052",
+            "label": "Заголовок",
+            "name": "adv_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Заголовок секції переваг.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Прозорість там, де інші ховають деталі",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0053",
+            "label": "Картки переваг",
+            "name": "adv_cards",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Картки з перевагами (зараз 6, але можна додати більше).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0055",
+            "button_label": "Додати картку",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0054",
+                    "label": "Іконка",
+                    "name": "card_icon",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "У вёрстці іконки — це фіксований набір SVG з дизайну, тому обирається зі списку, а не завантажується як зображення.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "estimate": "Галочка в колі (кошторис/точність)",
+                        "manager": "Людина (особистий менеджер)",
+                        "verification": "Щит (перевірка лота)",
+                        "insurance": "Будиночок (страхування вантажу)",
+                        "logistics": "Пульс/графік (логістика)",
+                        "legal": "Щит (юридичний супровід)"
+                    },
+                    "default_value": "estimate",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0053"
+                },
+                {
+                    "key": "field_66c1a2f3e0055",
+                    "label": "Заголовок картки",
+                    "name": "card_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0053"
+                },
+                {
+                    "key": "field_66c1a2f3e0056",
+                    "label": "Текст картки",
+                    "name": "card_text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_66c1a2f3e0053"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 4,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для секції переваг (Advantages) — картки \"Чому саме ми\" — на головній сторінці.",
+    "show_in_rest": 0
+}

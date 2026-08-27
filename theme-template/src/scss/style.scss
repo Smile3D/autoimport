@@ -29,5 +29,20 @@ $media-expressions: (
 @use 'base/reset';
 @use 'base/typography';
 @use 'base/forms';
+@use 'base/buttons';
+@use 'base/section';
 
 @use 'layouts/common';
+@use 'layouts/header';
+@use 'layouts/hero';
+@use 'layouts/marquee';
+@use 'layouts/pain';
+@use 'layouts/process';
+@use 'layouts/advantages';
+@use 'layouts/sourcing';
+@use 'layouts/urgency';
+@use 'layouts/guarantees';
+@use 'layouts/testimonials';
+@use 'layouts/faq';
+@use 'layouts/final-cta';
+@use 'layouts/footer';

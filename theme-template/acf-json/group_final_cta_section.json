@@ -1,0 +1,214 @@
+{
+    "key": "group_66c1a2f3e000b",
+    "title": "Секція Final CTA",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0b1",
+            "label": "Eyebrow (мітка над заголовком)",
+            "name": "final_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Останній крок",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0b2",
+            "label": "Заголовок",
+            "name": "final_title",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Кожен рядок з нового рядка (Enter) — у вёрстці рядки розділені через <br>.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ГОТОВІ ЗУСТРІТИ\nСВОЄ АВТО?",
+            "maxlength": "",
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0b3",
+            "label": "Опис",
+            "name": "final_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Короткий текст під заголовком.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Залиште номер — менеджер зателефонує протягом 15 хвилин, підбере варіанти під бюджет і надішле перший кошторис того ж дня.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0b4",
+            "label": "Текст кнопки",
+            "name": "final_button_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Кнопка веде в Telegram замість форми \"ім'я + телефон\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Отримати підбір авто в Telegram",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0b5",
+            "label": "Посилання кнопки (Telegram)",
+            "name": "final_button_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Посилання на Telegram (напр. https://t.me/autoimport1654).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://t.me/autoimport1654",
+            "placeholder": ""
+        },
+        {
+            "key": "field_66c1a2f3e0b6",
+            "label": "Месенджери / зв'язок",
+            "name": "final_messengers",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Рядок кнопок зв'язку під головною кнопкою (зараз 3, але можна додати більше).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0b8",
+            "button_label": "Додати кнопку",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0b7",
+                    "label": "Іконка",
+                    "name": "messenger_icon",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "Фіксований набір іконок з дизайну.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "telegram": "Telegram",
+                        "viber": "Viber",
+                        "phone": "Телефон"
+                    },
+                    "default_value": "telegram",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0b6"
+                },
+                {
+                    "key": "field_66c1a2f3e0b8",
+                    "label": "Текст кнопки",
+                    "name": "messenger_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0b6"
+                },
+                {
+                    "key": "field_66c1a2f3e0b9",
+                    "label": "Посилання",
+                    "name": "messenger_url",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Напр. https://t.me/..., tel:+380..., або # якщо ще немає посилання. Текстове поле (не URL) — щоб \"#\" не блокувалось валідацією формату повної URL-адреси.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0b6"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для секції Final CTA на головній сторінці. Форма \"ім'я + телефон\" замінена кнопкою переходу в Telegram.",
+    "show_in_rest": 0
+}

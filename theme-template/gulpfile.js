@@ -5,11 +5,13 @@ const autoprefixer = require('autoprefixer');
 const sourcemaps = require('gulp-sourcemaps');
 const cleanCSS = require('gulp-clean-css');
 const rename = require('gulp-rename');
+const esbuild = require('esbuild');
 const browserSync = require('browser-sync').create();
 
 const paths = {
     scssEntry: 'src/scss/style.scss',
     scssWatch: 'src/scss/**/*.scss',
+    jsEntry: 'src/js/main.js',
     jsWatch: 'src/js/**/*.js',
     phpWatch: '**/*.php',
     cssDest: 'assets/css',
@@ -41,6 +43,19 @@ function scripts() {
         .pipe(browserSync.stream());
 }
 
+function scriptsBuild() {
+    return esbuild.build({
+        entryPoints: [paths.jsEntry],
+        bundle: true,
+        minify: true,
+        sourcemap: false,
+        format: 'esm',
+        target: ['es2020'],
+        outfile: `${paths.jsDest}/main.min.js`,
+        logLevel: 'info',
+    });
+}
+
 // Подключаемся к уже работающему WordPress в Docker (не поднимаем свой сервер)
 function serve(done) {
     browserSync.init({
@@ -62,7 +77,7 @@ function watchFiles() {
     gulp.watch(paths.phpWatch, reload); // при сохранении любого .php — полная перезагрузка
 }
 
-const build = gulp.parallel(stylesBuild, scripts);
+const build = gulp.parallel(stylesBuild, scriptsBuild);
 const dev = gulp.series(
     gulp.parallel(stylesDev, scripts),
     serve,
@@ -70,6 +85,7 @@ const dev = gulp.series(
 );
 
 exports.styles = stylesDev;
+exports.scriptsBuild = scriptsBuild;
 exports.build = build;
 exports.watch = dev;
 exports.default = dev;

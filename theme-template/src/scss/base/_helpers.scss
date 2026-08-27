@@ -37,3 +37,27 @@
 	&:-ms-input-placeholder {@content}
 	&.placeholder {@content}
 }
+
+// ─── Utility-классы лендинга (AUTO IMPORT 1654) ────────────────────────────
+
+// Центрированный контейнер с максимальной шириной — используется во всех секциях
+.wrap {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+// Начальное состояние для scroll-reveal анимаций (см. src/js/modules/reveal.js)
+.reveal {
+	opacity: 0;
+	transform: translateY(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}

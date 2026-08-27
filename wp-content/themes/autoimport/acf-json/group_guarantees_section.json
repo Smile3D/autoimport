@@ -1,0 +1,157 @@
+{
+    "key": "group_66c1a2f3e0008",
+    "title": "Секція гарантій (Guarantees)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0081",
+            "label": "Eyebrow (мітка над заголовком)",
+            "name": "guarantees_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Гарантії",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0082",
+            "label": "Заголовок",
+            "name": "guarantees_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Заголовок секції гарантій.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Що захищає саме вас, а не лише нашу репутацію",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0083",
+            "label": "Картки гарантій",
+            "name": "guarantee_cards",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Картки з гарантіями (зараз 3, але можна додати більше).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0085",
+            "button_label": "Додати картку",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0084",
+                    "label": "Іконка",
+                    "name": "card_icon",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "У вёрстці іконки — це фіксований набір SVG з дизайну, тому обирається зі списку, а не завантажується як зображення.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "shield": "Щит (юридична гарантія)",
+                        "document": "Документ (фіксована сума в договорі)",
+                        "check-circle": "Галочка в колі (гарантія відповідності)"
+                    },
+                    "default_value": "shield",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0083"
+                },
+                {
+                    "key": "field_66c1a2f3e0085",
+                    "label": "Заголовок картки",
+                    "name": "card_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0083"
+                },
+                {
+                    "key": "field_66c1a2f3e0086",
+                    "label": "Текст картки",
+                    "name": "card_text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_66c1a2f3e0083"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 7,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для секції гарантій (Guarantees) на головній сторінці.",
+    "show_in_rest": 0
+}

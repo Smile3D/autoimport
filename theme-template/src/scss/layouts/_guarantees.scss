@@ -1,0 +1,39 @@
+// Соответствует index.php: секция гарантий.
+
+.guarantee-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+
+	@media (max-width: 860px) {
+		grid-template-columns: 1fr;
+	}
+}
+
+.guarantee-card {
+	padding: 34px 28px;
+	border: 1px solid var(--hairline);
+	border-radius: 6px;
+	background: var(--panel);
+
+	svg {
+		width: 30px;
+		height: 30px;
+		stroke: var(--red-hot);
+		margin-bottom: 18px;
+	}
+
+	h3 {
+		font-family: var(--font-body);
+		text-transform: none;
+		font-size: 17px;
+		font-weight: 700;
+		color: var(--chrome-100);
+		margin-bottom: 9px;
+		letter-spacing: 0;
+	}
+
+	p {
+		font-size: 14.5px;
+	}
+}

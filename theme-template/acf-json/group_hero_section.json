@@ -1,0 +1,195 @@
+{
+    "key": "group_66c1a2f3e0001",
+    "title": "Головна секція (Hero)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0011",
+            "label": "Плашка над заголовком (eyebrow)",
+            "name": "hero_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над великим заголовком.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "AUTO IMPORT 1654 · ПРИГОН ПІД КЛЮЧ",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0012",
+            "label": "Заголовок (H1)",
+            "name": "hero_title",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Кожен рядок з нового рядка (Enter) — у верстці рядки анімуються окремо один за одним. Другий рядок за замовчуванням виділяється градієнтом, останнє слово останнього рядка — червоним, як у вихідному макеті.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ТВОЄ АВТО\nВЖЕ ЇДЕ.\nЗІ США ЧИ КОРЕЇ.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0013",
+            "label": "Підзаголовок / опис",
+            "name": "hero_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Короткий опис під заголовком першого екрану.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Підбираємо, викуповуємо на аукціоні, доставляємо та розмитнюємо авто під ключ — і показуємо кожен долар кошторису ще до старту. Без \"раптом\" на митниці.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0014",
+            "label": "Кнопки (CTA)",
+            "name": "hero_buttons",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Кнопки під заголовком. Якщо не заповнено — показуються дві кнопки з вихідного макета.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 4,
+            "collapsed": "",
+            "button_label": "Додати кнопку",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0015",
+                    "label": "Посилання",
+                    "name": "button_link",
+                    "aria-label": "",
+                    "type": "link",
+                    "instructions": "Текст кнопки та URL (можна вказати якір секції на цій сторінці, напр. #final).",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "return_format": "array",
+                    "parent_repeater": "field_66c1a2f3e0014"
+                },
+                {
+                    "key": "field_66c1a2f3e0016",
+                    "label": "Стиль кнопки",
+                    "name": "button_style",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "primary": "Основна (заповнена, червона)",
+                        "ghost": "Другорядна (контурна)"
+                    },
+                    "default_value": "primary",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0014"
+                }
+            ]
+        },
+        {
+            "key": "field_66c1a2f3e0017",
+            "label": "Бейджі під кнопками",
+            "name": "hero_chips",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Короткі пункти з галочкою під кнопками (наприклад, гарантії). Якщо не заповнено — показуються три бейджі з вихідного макета.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 6,
+            "collapsed": "",
+            "button_label": "Додати бейдж",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0018",
+                    "label": "Текст бейджа",
+                    "name": "chip_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0017"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для першого екрану (hero) головної сторінки сайту.",
+    "show_in_rest": 0
+}

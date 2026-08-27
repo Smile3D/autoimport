@@ -1,0 +1,189 @@
+{
+    "key": "group_66c1a2f3e0003",
+    "title": "Секція болей (Pain)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0031",
+            "label": "Eyebrow (мітка над заголовком)",
+            "name": "pain_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ЗНАЙОМО?",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0032",
+            "label": "Заголовок — частина 1 (до виділеного слова)",
+            "name": "pain_title_part_1",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текст заголовка перед словом, яке підсвічується червоним.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ТАК ВИГЛЯДАЄ",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0033",
+            "label": "Заголовок — виділене слово",
+            "name": "pain_title_highlight",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Слово, яке підсвічується червоним кольором (клас red-text) всередині заголовка.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ТИПОВИЙ",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0034",
+            "label": "Заголовок — частина 2 (після виділеного слова)",
+            "name": "pain_title_part_2",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текст заголовка після виділеного слова.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ПРИГОН ЧЕРЕЗ \"ПЕРЕВІРЕНОГО ХЛОПЦЯ\"",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0035",
+            "label": "Картки болей",
+            "name": "pain_cards",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Картки з описом типових проблем (очікується 3, але можна додати більше — номер картки проставляється автоматично за порядком, поле для нього не потрібне).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0036",
+            "button_label": "Додати картку",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0036",
+                    "label": "Заголовок картки",
+                    "name": "card_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0035"
+                },
+                {
+                    "key": "field_66c1a2f3e0037",
+                    "label": "Текст картки",
+                    "name": "card_text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_66c1a2f3e0035"
+                }
+            ]
+        },
+        {
+            "key": "field_66c1a2f3e0038",
+            "label": "Текст мосту (рядок зі стрілкою внизу секції)",
+            "name": "pain_bridge_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Короткий перехідний рядок зі стрілкою під картками.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Тому ми показуємо весь маршрут — і кошторис — до того, як ви заплатили перший долар",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 2,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для секції болей (Pain) — три картки з типовими проблемами клієнтів — на головній сторінці.",
+    "show_in_rest": 0
+}

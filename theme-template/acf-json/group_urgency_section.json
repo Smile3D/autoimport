@@ -1,0 +1,185 @@
+{
+    "key": "group_66c1a2f3e0007",
+    "title": "Секція терміновості (Urgency)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0071",
+            "label": "Текст бейджа",
+            "name": "urgency_badge_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Короткий текст в бейджі над заголовком (крапка \"●\" додається окремо в коді).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Обмежена кількість місць",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0072",
+            "label": "Заголовок — частина 1 (до виділеного тексту)",
+            "name": "urgency_title_part_1",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текст заголовка перед виділеною частиною. Місяць вказано прямо в тексті — оновлюйте щомісяця (напр. \"У вересні в роботу беремо лише\").",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "У серпні в роботу беремо лише",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0073",
+            "label": "Заголовок — виділена частина",
+            "name": "urgency_title_highlight",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текст, який підсвічується червоним (клас red-text) в кінці заголовка.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "8 нових авто",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0074",
+            "label": "Опис",
+            "name": "urgency_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Короткий пояснювальний текст під заголовком.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Це не маркетинговий трюк — на менеджера припадає обмежена кількість активних маршрутів, щоб кожен клієнт отримував відповідь за хвилини, а не години.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0075",
+            "label": "Всього місць",
+            "name": "urgency_slots_total",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Загальна кількість смужок-індикаторів місць.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 8,
+            "min": 1,
+            "max": "",
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0076",
+            "label": "Зайнято місць",
+            "name": "urgency_slots_filled",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Скільки смужок показати заповненими (не більше за \"Всього місць\").",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "default_value": 5,
+            "min": 0,
+            "max": "",
+            "placeholder": "",
+            "step": 1,
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0077",
+            "label": "Текст кнопки",
+            "name": "urgency_button_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Кнопка веде в Telegram замість форми \"ім'я + телефон\".",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Зайняти місце в Telegram",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0078",
+            "label": "Посилання кнопки (Telegram)",
+            "name": "urgency_button_url",
+            "aria-label": "",
+            "type": "url",
+            "instructions": "Посилання на Telegram (напр. https://t.me/autoimport1654).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "https://t.me/autoimport1654",
+            "placeholder": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 6,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для банера терміновості (Urgency) на головній сторінці. Форма \"ім'я + телефон\" замінена кнопкою переходу в Telegram.",
+    "show_in_rest": 0
+}

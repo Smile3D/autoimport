@@ -1,0 +1,109 @@
+{
+    "key": "group_66c1a2f3e000e",
+    "title": "Секція шапки (Header)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0e0",
+            "label": "Логотип",
+            "name": "site_logo",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Використовується і в шапці, і у футері сайту. Поки не завантажено — показується оригінальний SVG-значок + напис \"AUTO IMPORT 1654\" з вёрстки.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "array",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "",
+            "preview_size": "medium"
+        },
+        {
+            "key": "field_66c1a2f3e0e1",
+            "label": "Телефон у шапці",
+            "name": "nav_phone",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "У поточній вёрстці це текст (не посилання) — залишив як є.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "+380 67 165 40 65",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0e2",
+            "label": "Текст кнопки в шапці",
+            "name": "nav_button_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Підібрати авто",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0e3",
+            "label": "Посилання кнопки в шапці",
+            "name": "nav_button_url",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текстове поле (не URL) — щоб якір на кшталт \"#final\" не блокувався валідацією формату повної URL-адреси.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "#final",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 13,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для шапки сайту (header.php: nav-бар, виводиться на кожній сторінці; редагується через головну сторінку, для інших сторінок діє фолбек-значення). Поле \"Логотип\" використовується і в шапці, і у футері. Навігаційне меню (Зовнішній вигляд → Меню) сюди не входить. Sticky-CTA панель видалена — дублювала вже наявний sticky nav-бар.",
+    "show_in_rest": 0
+}

@@ -1,0 +1,89 @@
+{
+    "key": "group_66c1a2f3e0002",
+    "title": "Бігучий рядок (статистика)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0021",
+            "label": "Статистика (бігучий рядок)",
+            "name": "stats_marquee",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Пункти для бегущей строки під hero (наприклад, \"500+ авто розмитнено\"). Вводьте набір лише один раз — на фронтенді він автоматично дублюється для безшовної прокрутки. Якщо не заповнено — показуються оригінальні значення з макета.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0022",
+            "button_label": "Додати пункт",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0022",
+                    "label": "Значення",
+                    "name": "stat_value",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Число/показник, напр. \"500+\", \"7\", \"45\", \"0%\", \"2\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "30",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0021"
+                },
+                {
+                    "key": "field_66c1a2f3e0023",
+                    "label": "Підпис",
+                    "name": "stat_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Короткий підпис під значенням, напр. \"авто розмитнено\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "70",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0021"
+                }
+            ]
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поле для секції бегущей строки зі статистикою (marquee-strip) на головній сторінці.",
+    "show_in_rest": 0
+}

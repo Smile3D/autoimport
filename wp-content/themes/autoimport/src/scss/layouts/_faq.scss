@@ -1,0 +1,68 @@
+// Соответствует index.php: секция FAQ (аккордеон).
+
+.faq-list {
+	border-top: 1px solid var(--hairline);
+}
+
+.faq-item {
+	border-bottom: 1px solid var(--hairline);
+}
+
+.faq-q {
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 26px 4px;
+	text-align: left;
+
+	span {
+		font-size: 17px;
+		color: var(--chrome-100);
+		font-weight: 600;
+	}
+
+	.plus {
+		width: 22px;
+		height: 22px;
+		flex-shrink: 0;
+		position: relative;
+
+		&::before,
+		&::after {
+			content: '';
+			position: absolute;
+			background: var(--red-hot);
+			top: 50%;
+			left: 50%;
+			transform: translate(-50%, -50%);
+			transition: transform .3s;
+		}
+
+		&::before {
+			width: 14px;
+			height: 2px;
+		}
+
+		&::after {
+			width: 2px;
+			height: 14px;
+		}
+	}
+}
+
+.faq-item.open .plus::after {
+	transform: translate(-50%, -50%) rotate(90deg) scaleY(0);
+}
+
+.faq-a {
+	max-height: 0;
+	overflow: hidden;
+	transition: max-height .4s ease;
+
+	p {
+		padding: 0 4px 26px;
+		max-width: 640px;
+	}
+}

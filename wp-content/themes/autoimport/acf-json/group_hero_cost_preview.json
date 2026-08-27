@@ -1,0 +1,202 @@
+{
+    "key": "group_66c1a2f3e0010",
+    "title": "Hero · Приклад кошторису",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0101",
+            "label": "Eyebrow",
+            "name": "cost_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над назвою авто в картці.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "ПРИКЛАД КОШТОРИСУ",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0102",
+            "label": "Назва авто",
+            "name": "cost_car_name",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Приклад авто, для якого показана розбивка кошторису.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Toyota Highlander 2021",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0103",
+            "label": "Рядки кошторису",
+            "name": "cost_rows",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Пункти розбивки ціни (зараз 4, можна додати більше). Якщо \"Сума в $\" заповнена — рядок анімується числом; якщо порожня — показується текстовий лейбл (напр. \"Включено\").",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0104",
+            "button_label": "Додати рядок",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0104",
+                    "label": "Назва статті",
+                    "name": "row_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Напр. \"Викуп на аукціоні\".",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0103"
+                },
+                {
+                    "key": "field_66c1a2f3e0105",
+                    "label": "Сума в $",
+                    "name": "row_amount",
+                    "aria-label": "",
+                    "type": "number",
+                    "instructions": "Порожнє поле = показати текстовий лейбл замість суми.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "min": 0,
+                    "max": "",
+                    "placeholder": "",
+                    "step": 1,
+                    "prepend": "$",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0103"
+                },
+                {
+                    "key": "field_66c1a2f3e0106",
+                    "label": "Текстовий лейбл замість суми",
+                    "name": "row_label_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Заповнюється тільки якщо \"Сума в $\" не вказана, напр. \"Включено\".",
+                    "required": 0,
+                    "conditional_logic": [
+                        [
+                            {
+                                "field": "field_66c1a2f3e0105",
+                                "operator": "==empty"
+                            }
+                        ]
+                    ],
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0103"
+                }
+            ]
+        },
+        {
+            "key": "field_66c1a2f3e0107",
+            "label": "Разом — сума в $",
+            "name": "cost_total_amount",
+            "aria-label": "",
+            "type": "number",
+            "instructions": "Підсумкова сума окремим полем — НЕ рахується автоматично сумою по рядках вище (менеджер може округлити або включити щось поза списком).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "min": 0,
+            "max": "",
+            "placeholder": "",
+            "step": 1,
+            "prepend": "$",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0108",
+            "label": "Примітка під кошторисом",
+            "name": "cost_note",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Орієнтовний приклад · точний кошторис під ваше авто — за 15 хв від менеджера",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для картки \"Приклад кошторису\" в правій частині hero-секції (замінює колишній силует авто з LOT-тегом) на головній сторінці.",
+    "show_in_rest": 0,
+    "modified": 1787633571
+}

@@ -1,0 +1,63 @@
+@use 'variables';
+
+/// Animate css properties
+// usage
+// scss - @include animate(color);
+//     or @include animate(color width);
+//     or @include animate(color width, 1s, linear);
+
+@mixin animate($properties, $duration: variables.$animation-speed, $easing: ease-in-out) {
+	$list:();
+	@each $prop in $properties {
+		$str: #{$prop} #{$duration} #{$easing};
+		$list: join($list, #{$str}, comma);
+	}
+	transition: $list;
+}
+
+
+/// Mixin for styling form-placeholders
+/// @example scss - Usage
+///   @include placeholder {
+///    color: #333;
+///   }
+///
+///   input[type='text'],
+///   input[type='tel'],
+///   input[type='email'] {
+///     @include placeholder {
+///      color: red;
+///     }
+///   }
+
+@mixin placeholder {
+	&::-webkit-input-placeholder {@content}
+	&::-moz-placeholder {opacity: 1; @content}
+	&:-moz-placeholder {@content}
+	&:-ms-input-placeholder {@content}
+	&.placeholder {@content}
+}
+
+// ─── Utility-классы лендинга (AUTO IMPORT 1654) ────────────────────────────
+
+// Центрированный контейнер с максимальной шириной — используется во всех секциях
+.wrap {
+	max-width: 1240px;
+	margin: 0 auto;
+	padding: 0 32px;
+}
+
+// Начальное состояние для scroll-reveal анимаций (см. src/js/modules/reveal.js)
+.reveal {
+	opacity: 0;
+	transform: translateY(28px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation-duration: 0.001ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.001ms !important;
+		scroll-behavior: auto !important;
+	}
+}

@@ -1,0 +1,261 @@
+{
+    "key": "group_66c1a2f3e0004",
+    "title": "Секція маршруту (Process)",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0041",
+            "label": "Eyebrow (мітка над заголовком)",
+            "name": "process_eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Маленький текст-мітка над заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "МАРШРУТ АВТО",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0042",
+            "label": "Заголовок",
+            "name": "process_title",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Заголовок секції маршруту.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Від лота на аукціоні — до ключів у вашій руці",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0043",
+            "label": "Підзаголовок",
+            "name": "process_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Короткий опис під заголовком секції.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "П'ять етапів, на кожному з яких ви отримуєте фото, документ або підтвердження — жодного \"чекайте, скоро\".",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0044",
+            "label": "Етапи маршруту",
+            "name": "process_stages",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Етапи маршруту авто (зараз 5, але можна додати більше — номер етапу (01, 02, 03…) проставляється автоматично за порядком рядка, окремого поля для номера немає).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "block",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0046",
+            "button_label": "Додати етап",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0045",
+                    "label": "Тег / тривалість",
+                    "name": "stage_tag",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Короткий тег над назвою етапу, напр. \"ПІДБІР · 1–2 ДНІ\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0044"
+                },
+                {
+                    "key": "field_66c1a2f3e0046",
+                    "label": "Назва етапу",
+                    "name": "stage_title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0044"
+                },
+                {
+                    "key": "field_66c1a2f3e0047",
+                    "label": "Опис етапу",
+                    "name": "stage_description",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "rows": 3,
+                    "placeholder": "",
+                    "new_lines": "",
+                    "parent_repeater": "field_66c1a2f3e0044"
+                },
+                {
+                    "key": "field_66c1a2f3e0048",
+                    "label": "Іконка мета-мітки",
+                    "name": "stage_icon",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "У вёрстці іконки мета-міток — це фіксований набір SVG з дизайну (той самий набір іконок повторюється в інших секціях сайту), тому обирається зі списку, а не завантажується як зображення.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "badge": "Бейдж/зірка (перевірка, звіт)",
+                        "shield": "Щит з галочкою (гарантія, договір)",
+                        "insurance": "Будиночок (страхування вантажу)",
+                        "document": "Документ (кошторис, мито)",
+                        "check": "Галочка (підтвердження, огляд)"
+                    },
+                    "default_value": "check",
+                    "return_format": "value",
+                    "multiple": 0,
+                    "allow_null": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0044"
+                },
+                {
+                    "key": "field_66c1a2f3e0049",
+                    "label": "Текст мета-мітки",
+                    "name": "stage_meta_text",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Короткий текст поруч з іконкою, напр. \"VIN + Carfax/AutoCheck\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0044"
+                }
+            ]
+        },
+        {
+            "key": "field_66c1a2f3e004a",
+            "label": "Текст кнопки",
+            "name": "process_button_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Текст кнопки під етапами маршруту.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Розрахувати мій маршрут",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e004b",
+            "label": "Посилання кнопки",
+            "name": "process_button_url",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Куди веде кнопка (можна вказати якір на цій сторінці, напр. #final). Текстове поле (не URL) — щоб якір не блокувався валідацією формату повної URL-адреси.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "#final",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 3,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для секції маршруту авто (Process) — 5 етапів з route-маркером — на головній сторінці.",
+    "show_in_rest": 0
+}

@@ -1,0 +1,186 @@
+{
+    "key": "group_66c1a2f3e000d",
+    "title": "Секція футера",
+    "fields": [
+        {
+            "key": "field_66c1a2f3e0d1",
+            "label": "Опис під логотипом",
+            "name": "footer_description",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Короткий опис компанії під логотипом у першій колонці футера.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Авто з США та Кореї під ключ: підбір, викуп, доставка, розмитнення. Харків.",
+            "maxlength": "",
+            "rows": 3,
+            "placeholder": "",
+            "new_lines": ""
+        },
+        {
+            "key": "field_66c1a2f3e0d2",
+            "label": "Контакти",
+            "name": "footer_contacts",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Рядки в колонці \"Контакти\" (зараз 3: телефон, Telegram, Instagram), можна додати більше.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "collapsed": "field_66c1a2f3e0d3",
+            "button_label": "Додати контакт",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "key": "field_66c1a2f3e0d3",
+                    "label": "Текст",
+                    "name": "contact_label",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Напр. \"+380 67 165 40 65\" або \"Telegram · @autoimport1654\".",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_66c1a2f3e0d2"
+                },
+                {
+                    "key": "field_66c1a2f3e0d4",
+                    "label": "Посилання",
+                    "name": "contact_url",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "Напр. tel:+380671654065, https://t.me/..., або # якщо ще немає посилання. Текстове поле (не URL) — щоб \"#\" не блокувалось валідацією формату повної URL-адреси.",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "placeholder": "",
+                    "parent_repeater": "field_66c1a2f3e0d2"
+                }
+            ]
+        },
+        {
+            "key": "field_66c1a2f3e0d5",
+            "label": "Офіс — місто",
+            "name": "footer_office_city",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "м. Харків",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0d6",
+            "label": "Офіс — графік роботи",
+            "name": "footer_office_hours",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Пн–Сб, 9:00–19:00",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0d7",
+            "label": "Текст копірайту (без року і \"©\")",
+            "name": "footer_copyright_text",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Рік підставляється автоматично поточний (напр. \"© 2026 ...\"), тут — лише текст після нього.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "AUTO IMPORT 1654. Усі права захищено.",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "key": "field_66c1a2f3e0d8",
+            "label": "Підпис \"Політика конфіденційності\"",
+            "name": "footer_privacy_label",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "У поточній вёрстці це просто текст (не посилання) — залишив як є.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Політика конфіденційності",
+            "maxlength": "",
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": 12,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Поля для футера (footer.php, виводиться на кожній сторінці; редагується через головну сторінку, для інших сторінок діє фолбек-значення). Логотип, навігаційне меню (керується через Зовнішній вигляд → Меню) та спливаюча форма lead-popup не входять у ці поля.",
+    "show_in_rest": 0
+}

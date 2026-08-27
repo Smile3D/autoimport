@@ -1,0 +1,41 @@
+// Соответствует index.php: бегущая строка со статистикой под hero.
+
+.marquee-strip {
+	border-top: 1px solid var(--hairline);
+	border-bottom: 1px solid var(--hairline);
+	background: var(--panel);
+	padding: 22px 0;
+	overflow: hidden;
+	position: relative;
+	z-index: 5;
+}
+
+.marquee-track {
+	display: flex;
+	gap: 64px;
+	white-space: nowrap;
+	width: max-content;
+}
+
+.marquee-item {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+	font-family: var(--font-display);
+	font-size: 20px;
+	color: var(--chrome-100);
+	text-transform: uppercase;
+	letter-spacing: .02em;
+
+	span {
+		font-family: var(--font-body);
+		font-size: 13px;
+		color: var(--chrome-600);
+		text-transform: none;
+		font-weight: 500;
+	}
+
+	b {
+		color: var(--red-hot);
+	}
+}

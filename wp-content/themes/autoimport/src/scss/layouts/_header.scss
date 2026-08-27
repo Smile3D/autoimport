@@ -1,0 +1,186 @@
+// Соответствует header.php: шапка сайта (nav) + прилипающая CTA-полоса.
+
+// ===== NAV =====
+header.nav {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 100;
+	padding: 20px 0;
+	transition: background .35s ease, padding .35s ease, border-color .35s ease;
+	border-bottom: 1px solid transparent;
+
+	&.scrolled {
+		background: rgba(10, 10, 12, .86);
+		backdrop-filter: blur(14px);
+		padding: 13px 0;
+		border-bottom: 1px solid var(--hairline);
+	}
+}
+
+.nav-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.logo-mark {
+	display: flex;
+	align-items: center;
+	gap: 11px;
+	overflow: hidden;
+	border-radius: 50%;
+
+	.logo-image {
+		height: 80px;
+		width: auto;
+		display: block;
+	}
+}
+
+.logo-word {
+	font-family: var(--font-display);
+	font-size: 16px;
+	letter-spacing: .04em;
+	color: var(--chrome-100);
+	line-height: 1.1;
+
+	b {
+		color: var(--red);
+	}
+
+	small {
+		display: block;
+		font-family: var(--font-mono);
+		font-size: 9px;
+		letter-spacing: .16em;
+		color: var(--chrome-600);
+		font-weight: 400;
+	}
+}
+
+.nav-links {
+	display: flex;
+	gap: 32px;
+	font-size: 14px;
+	color: var(--chrome-300);
+
+	a {
+		position: relative;
+		padding: 4px 0;
+		transition: color .2s;
+
+		&:hover {
+			color: var(--chrome-100);
+
+			&::after {
+				width: 100%;
+			}
+		}
+
+		&::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 0;
+			height: 1px;
+			background: var(--red);
+			transition: width .25s;
+		}
+	}
+}
+
+.nav-right {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+
+.nav-phone {
+	font-family: var(--font-mono);
+	font-size: 14px;
+	color: var(--chrome-100);
+}
+
+@media (max-width: 900px) {
+	.nav-links {
+		display: none;
+	}
+	.nav-phone {
+		display: none;
+	}
+	.logo-mark .logo-image {
+		height: 56px;
+	}
+}
+
+@media (max-width: 480px) {
+	.logo-mark .logo-image {
+		height: 44px;
+	}
+}
+
+// ===== STICKY MINI CTA BAR =====
+.sticky-cta {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	z-index: 99;
+	transform: translateY(-100%);
+	background: linear-gradient(90deg, #141417, #1b1b20);
+	border-bottom: 1px solid var(--hairline);
+	padding: 11px 0;
+
+	&.show {
+		transform: translateY(64px);
+	}
+
+	header.nav.scrolled ~ &.show {
+		transform: translateY(56px);
+	}
+}
+
+.sticky-cta-inner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+}
+
+.sticky-cta-text {
+	font-size: 13px;
+	color: var(--chrome-300);
+	display: flex;
+	align-items: center;
+	gap: 8px;
+
+	b {
+		color: var(--chrome-100);
+		font-weight: 600;
+	}
+}
+
+.dot-live {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #3ecf6a;
+	box-shadow: 0 0 0 0 rgba(62, 207, 106, .6);
+	animation: pulse-live 1.8s infinite;
+}
+
+@keyframes pulse-live {
+	0% { box-shadow: 0 0 0 0 rgba(62, 207, 106, .55); }
+	70% { box-shadow: 0 0 0 8px rgba(62, 207, 106, 0); }
+	100% { box-shadow: 0 0 0 0 rgba(62, 207, 106, 0); }
+}
+
+@media (max-width: 700px) {
+	.sticky-cta-text span.hide-mob {
+		display: none;
+	}
+}
